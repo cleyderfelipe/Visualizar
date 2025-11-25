@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mockup Backdrop</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .mockup-wrapper {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .title {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .title h1 {
+            color: #2d3748;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .title p {
+            color: #718096;
+            font-size: 1rem;
+        }
+
+        .scene {
+            perspective: 1500px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .backdrop-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            aspect-ratio: 1;
+            transform-style: preserve-3d;
+            transition: transform 0.3s ease;
+        }
+
+        .backdrop-container:hover {
+            transform: rotateY(-2deg) rotateX(1deg);
+        }
+
+        .floor {
+            position: absolute;
+            bottom: -50%;
+            left: -20%;
+            width: 140%;
+            height: 100%;
+            background: 
+                repeating-linear-gradient(
+                    90deg,
+                    #e2e8f0 0px,
+                    #e2e8f0 2px,
+                    transparent 2px,
+                    transparent 50px
+                ),
+                repeating-linear-gradient(
+                    0deg,
+                    #e2e8f0 0px,
+                    #e2e8f0 2px,
+                    transparent 2px,
+                    transparent 50px
+                ),
+                #f7fafc;
+            transform: rotateX(90deg) translateZ(-100px);
+            opacity: 0.4;
+        }
+
+        .backdrop {
+            width: 100%;
+            height: 100%;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 
+                0 30px 60px rgba(0,0,0,0.3),
+                0 0 0 1px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .backdrop img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .stand-left, .stand-right {
+            position: absolute;
+            bottom: -15%;
+            width: 3%;
+            height: 20%;
+            background: linear-gradient(to bottom, #4a5568 0%, #2d3748 100%);
+            border-radius: 4px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .stand-left {
+            left: 10%;
+            transform: perspective(500px) rotateY(-5deg);
+        }
+
+        .stand-right {
+            right: 10%;
+            transform: perspective(500px) rotateY(5deg);
+        }
+
+        .base-left, .base-right {
+            position: absolute;
+            bottom: -18%;
+            width: 8%;
+            height: 4%;
+            background: #2d3748;
+            border-radius: 4px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.4);
+        }
+
+        .base-left {
+            left: 7.5%;
+        }
+
+        .base-right {
+            right: 7.5%;
+        }
+
+        .dimensions {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            background: #f7fafc;
+            border-radius: 10px;
+            border: 2px dashed #cbd5e0;
+        }
+
+        .dimensions h3 {
+            color: #2d3748;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .dimensions p {
+            color: #4a5568;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .dimensions strong {
+            color: #667eea;
+        }
+
+        @media (max-width: 768px) {
+            .mockup-wrapper {
+                padding: 20px;
+            }
+
+            .title h1 {
+                font-size: 1.5rem;
+            }
+
+            .dimensions {
+                margin-top: 30px;
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="mockup-wrapper">
+            <div class="title">
+                <h1>Backdrop Confraternização</h1>
+                <p>Visualização do painel 3m x 3m</p>
+            </div>
+
+            <div class="scene">
+                <div class="backdrop-container">
+                    <div class="floor"></div>
+                    <div class="backdrop">
+                        <img src="https://i.imgur.com/placeholder.jpg" alt="Backdrop #OrgulhoDePercenter" id="backdropImg">
+                    </div>
+                    <div class="stand-left"></div>
+                    <div class="stand-right"></div>
+                    <div class="base-left"></div>
+                    <div class="base-right"></div>
+                </div>
+            </div>
+
+            <div class="dimensions">
+                <h3>📏 Especificações do Backdrop</h3>
+                <p>
+                    <strong>Dimensões:</strong> 3 metros (largura) × 3 metros (altura)<br>
+                    <strong>Formato:</strong> Quadrado<br>
+                    <strong>Aplicação:</strong> Confraternização corporativa<br>
+                    <strong>Material sugerido:</strong> Lona fosca ou tecido sublimado
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simula o carregamento da imagem do backdrop
+        // Na prática real, você faria upload da sua imagem
+        const img = document.getElementById('backdropImg');
+        
+        // Adiciona interatividade ao mouse
+        const container = document.querySelector('.backdrop-container');
+        const wrapper = document.querySelector('.mockup-wrapper');
+        
+        wrapper.addEventListener('mousemove', (e) => {
+            const rect = wrapper.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            
+            const rotateX = (y - centerY) / 50;
+            const rotateY = (centerX - x) / 50;
+            
+            container.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+        });
+        
+        wrapper.addEventListener('mouseleave', () => {
+            container.style.transform = 'rotateX(0) rotateY(0)';
+        });
+    </script>
+</body>
+</html>
